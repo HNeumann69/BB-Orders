@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<!-- saved from url=(0111)file:///C:/Users/khmne/Downloads/bloomberg_offline_site/Offline/Bloomberg%20Order%20Manager%20-%20Expanded.html -->
+<html lang="en" data-theme="dark"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloomberg Order Manager - Expanded</title>
+    <link href="file:///C:/blp/data/Bloomberg%20Order%20Manager%20-%20Expanded_files/saved_resource" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(180deg, #ff6600 0%, #000000 100%);
+            --card: rgba(255, 255, 255, 0.98); 
+            --text-main: #1a1a1a; 
+            --text-sub: #4b5563;
+            --primary: #ff6600; 
+            --border: #e2e8f0;
+            --success: #10b981; 
+            --danger: #ef4444;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+        }
+
+        [data-theme="dark"] {
+            --card: rgba(30, 41, 59, 0.95); 
+            --text-main: #f8fafc; 
+            --text-sub: #cbd5e1;
+            --border: #334155;
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: var(--bg-gradient); 
+            background-attachment: fixed;
+            color: var(--text-main); 
+            margin: 0; padding: 40px 20px; 
+            min-height: 100vh;
+        }
+
+        .container-max { max-width: 1100px; margin: auto; }
+
+        header { text-align: center; margin-bottom: 40px; color: white; }
+        h1 { font-weight: 800; font-size: 2.5rem; margin: 0; text-transform: uppercase; letter-spacing: -1px; }
+
+        .toolbar { display: flex; gap: 12px; margin-bottom: 20px; position: sticky; top: 20px; z-index: 10; }
+        input#searchBar { flex-grow: 1; padding: 16px; border-radius: 12px; border: none; background: var(--card); color: var(--text-main); font-size: 1rem; box-shadow: var(--shadow); outline: none; }
+        
+        .btn-action { padding: 12px 20px; border-radius: 10px; border: none; font-weight: 700; cursor: pointer; background: var(--card); color: var(--text-main); box-shadow: var(--shadow); }
+
+        .add-form { background: var(--card); padding: 20px; border-radius: 16px; margin-bottom: 30px; display: none; box-shadow: var(--shadow); }
+        .add-form input, .add-form textarea { width: 100%; padding: 10px; margin-bottom: 10px; border: 1px solid var(--border); border-radius: 8px; box-sizing: border-box; font-family: inherit; }
+        .add-form.visible { display: block; }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 20px; }
+        
+        .card { background: var(--card); border-radius: 16px; padding: 24px; box-shadow: var(--shadow); transition: 0.3s; position: relative; border: 2px solid transparent; }
+        .card:hover { transform: translateY(-5px); border-color: rgba(255, 102, 0, 0.3); }
+        .card.active { border-color: var(--primary); }
+
+        .card-title { font-weight: 700; font-size: 1.1rem; color: var(--primary); margin-bottom: 10px; cursor: pointer; }
+        
+        .card-desc-container { display: none; margin-top: 15px; padding-top: 15px; border-top: 1px solid var(--border); }
+        .card.active .card-desc-container { display: block; }
+        
+        .body-text { font-size: 0.95rem; color: var(--text-sub); line-height: 1.6; white-space: pre-wrap; padding: 8px; }
+
+        .btn-group { display: flex; gap: 8px; margin-top: 15px; }
+        .copy-btn { flex-grow: 2; background: var(--primary); color: white; padding: 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 800; text-transform: uppercase; cursor: pointer; border: none; }
+        .edit-btn { background: var(--border); color: var(--text-main); padding: 12px; border-radius: 8px; cursor: pointer; border: none; font-size: 0.8rem; }
+        .del-btn { background: #fee2e2; color: var(--danger); padding: 12px; border-radius: 8px; cursor: pointer; border: none; font-size: 0.8rem; }
+
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+
+<div class="container-max">
+    <header>
+        <h1>Bloomberg Orders</h1>
+        <p style="opacity: 0.8;">Expanded with 8 New Slots • Auto-saving Enabled</p>
+    </header>
+
+    <div class="toolbar">
+        <input type="text" id="searchBar" placeholder="Search orders..." onkeyup="filterBlocks()">
+        <button class="btn-action" onclick="toggleForm()">➕ Add New</button>
+        <button id="themeToggle" class="btn-action" onclick="toggleTheme()">☀️</button>
+    </div>
+
+    <div id="addForm" class="add-form">
+        <input type="text" id="newTitle" placeholder="Order Title">
+        <textarea id="newDesc" rows="4" placeholder="Enter notes here..."></textarea>
+        <button class="copy-btn" onclick="saveNewOrder()">Save Order</button>
+    </div>
+
+    <div id="container" class="grid"><div class="card">
+                <div class="card-title" onclick="toggleCard(this)">34252 - BBA User Swap</div>
+                <div class="card-desc-container">
+                    <div class="body-text">Internal BBA User Swap for Sid: 852256 
+- Recipient: MASALA MAIWASHE, Mail: masala.maiwashe@curofund.com
+- Status: Installed
+- Login created MASALA MAIWASHE (33222808)
+
+- Pending confirmation on enrolment of trial via B-Unit
+- reminder being sent to login to user
+- Last Login recorded was 16th of March
+- Called and number not being answered
+- Sending email reminder again to activate B-Unit app enrolment</div>
+                    <div class="btn-group">
+                        <button class="copy-btn" onclick="copyNote(0, this)">Copy Note</button>
+                        <button class="edit-btn" onclick="editOrder(0)">Edit</button>
+                        <button class="del-btn" onclick="deleteOrder(0)">Delete</button>
+                    </div>
+                </div>
+            </div><div class="card">
+                <div class="card-title" onclick="toggleCard(this)">33433 - Relo-Add Pending Contracts</div>
+                <div class="card-desc-container">
+                    <div class="body-text">Relo-Add - Bloomberg Anywhere
+- {SIDI 1442732 <go>}
+- Zurich to Cape Town
+SOR
+- Terminal to be assigned to Mathew Frielinghaus
+Order note 1 
+- Terminal to be assigned to Carig Evans
+
+Pending Contract
+
+Operational Notes: Major account Market Data aware of procedures
+No Direct user contact - reach out to Market Data team</go></div>
+                    <div class="btn-group">
+                        <button class="copy-btn" onclick="copyNote(1, this)">Copy Note</button>
+                        <button class="edit-btn" onclick="editOrder(1)">Edit</button>
+                        <button class="del-btn" onclick="deleteOrder(1)">Delete</button>
+                    </div>
+                </div>
+            </div><div class="card">
+                <div class="card-title" onclick="toggleCard(this)">33387 - Add-On Pend Contracts</div>
+                <div class="card-desc-container">
+                    <div class="body-text">Bloomberg Anywhere 
+- 2026 BS Equity Analyst 30 Day
+- No kit to be shipped  
+- Terminals to be assigned to SITHEMBILE BOPELA
+
+Operational Notes:
+Part of RMB Bank - Major client
+No direct user contact
+Direct all installs via Market Data application.support@rmb.co.za
+
+Pending Contracts</div>
+                    <div class="btn-group">
+                        <button class="copy-btn" onclick="copyNote(2, this)">Copy Note</button>
+                        <button class="edit-btn" onclick="editOrder(2)">Edit</button>
+                        <button class="del-btn" onclick="deleteOrder(2)">Delete</button>
+                    </div>
+                </div>
+            </div><div class="card">
+                <div class="card-title" onclick="toggleCard(this)">33433 - Relo-Add</div>
+                <div class="card-desc-container">
+                    <div class="body-text">Relo-Add - Bloomberg Anywhere
+- {SIDI 1442732 <go>}
+- Zurich to Cape Town
+
+Pending Contracts</go></div>
+                    <div class="btn-group">
+                        <button class="copy-btn" onclick="copyNote(3, this)">Copy Note</button>
+                        <button class="edit-btn" onclick="editOrder(3)">Edit</button>
+                        <button class="del-btn" onclick="deleteOrder(3)">Delete</button>
+                    </div>
+                </div>
+            </div><div class="card">
+                <div class="card-title" onclick="toggleCard(this)">35895 - BBP Conversion</div>
+                <div class="card-desc-container">
+                    <div class="body-text">BBP Conversion
+- Auto Generated for BBA to Terminal Conversion
+- {sidi 12071467 <go>}
+- Prev user UUID: 31410543
+- User has left Cuthman. Transferring to Christiaan per SOR
+- Prospects checked - no such contact
+- Reaching out to joshs@cuthman.com to assist
+- Called and not answered
+- Sending email out as well on steps to be followed</go></div>
+                    <div class="btn-group">
+                        <button class="copy-btn" onclick="copyNote(4, this)">Copy Note</button>
+                        <button class="edit-btn" onclick="editOrder(4)">Edit</button>
+                        <button class="del-btn" onclick="deleteOrder(4)">Delete</button>
+                    </div>
+                </div>
+            </div><div class="card">
+                <div class="card-title" onclick="toggleCard(this)">35808 - New SID Inst - Pend Contracts</div>
+                <div class="card-desc-container">
+                    <div class="body-text">Bloomberg Anywhere
+- Terminal for Cyprien Pastre
+- Too early to chase via phone from SOA
+- Sending reminder email to Cyprien 
+- Preferred Keyboard: UK BIOMETRIC KEYBOARD
+
+Pending Contracts</div>
+                    <div class="btn-group">
+                        <button class="copy-btn" onclick="copyNote(5, this)">Copy Note</button>
+                        <button class="edit-btn" onclick="editOrder(5)">Edit</button>
+                        <button class="del-btn" onclick="deleteOrder(5)">Delete</button>
+                    </div>
+                </div>
+            </div><div class="card">
+                <div class="card-title" onclick="toggleCard(this)">33387 - Add-On Final notes</div>
+                <div class="card-desc-container">
+                    <div class="body-text">Bloomberg Anywhere Limited Functionality  x 2
+- Free Limited Functionality Terminal
+- No kit to be shipped  
+- Terminals to be assigned to Warren Low and Adam Draper
+
+Installed:
+- BBA UUID 33290708 ADAM DRAPER
+- Enrolment completed
+   Enrollment               Android App (Wed Apr  8 12:34:50 2026)
+   B-Unit Serial No.       71159810
+
+Pending:
+- Warren Low to install
+
+{ENRL <go>} link was sent to user by IC REP and email as well</go></div>
+                    <div class="btn-group">
+                        <button class="copy-btn" onclick="copyNote(6, this)">Copy Note</button>
+                        <button class="edit-btn" onclick="editOrder(6)">Edit</button>
+                        <button class="del-btn" onclick="deleteOrder(6)">Delete</button>
+                    </div>
+                </div>
+            </div><div class="card">
+                <div class="card-title" onclick="toggleCard(this)">40001 - Terminal Upgrade</div>
+                <div class="card-desc-container">
+                    <div class="body-text">Notes:
+- Pending hardware delivery.
+- User scheduled for Friday.</div>
+                    <div class="btn-group">
+                        <button class="copy-btn" onclick="copyNote(7, this)">Copy Note</button>
+                        <button class="edit-btn" onclick="editOrder(7)">Edit</button>
+                        <button class="del-btn" onclick="deleteOrder(7)">Delete</button>
+                    </div>
+                </div>
+            </div><div class="card">
+                <div class="card-title" onclick="toggleCard(this)">40002 - BBA Access</div>
+                <div class="card-desc-container">
+                    <div class="body-text">Notes:
+- Permissions granted for user group A.
+- Awaiting login confirmation.</div>
+                    <div class="btn-group">
+                        <button class="copy-btn" onclick="copyNote(8, this)">Copy Note</button>
+                        <button class="edit-btn" onclick="editOrder(8)">Edit</button>
+                        <button class="del-btn" onclick="deleteOrder(8)">Delete</button>
+                    </div>
+                </div>
+            </div><div class="card">
+                <div class="card-title" onclick="toggleCard(this)">40003 - API Integration</div>
+                <div class="card-desc-container">
+                    <div class="body-text">Notes:
+- Tested connection to local server.
+- Response time &lt; 50ms.</div>
+                    <div class="btn-group">
+                        <button class="copy-btn" onclick="copyNote(9, this)">Copy Note</button>
+                        <button class="edit-btn" onclick="editOrder(9)">Edit</button>
+                        <button class="del-btn" onclick="deleteOrder(9)">Delete</button>
+                    </div>
+                </div>
+            </div><div class="card">
+                <div class="card-title" onclick="toggleCard(this)">40004 - Multi-Broker Setup</div>
+                <div class="card-desc-container">
+                    <div class="body-text">Notes:
+- Added 3 new brokers to terminal.
+- Verified routing protocols.</div>
+                    <div class="btn-group">
+                        <button class="copy-btn" onclick="copyNote(10, this)">Copy Note</button>
+                        <button class="edit-btn" onclick="editOrder(10)">Edit</button>
+                        <button class="del-btn" onclick="deleteOrder(10)">Delete</button>
+                    </div>
+                </div>
+            </div><div class="card">
+                <div class="card-title" onclick="toggleCard(this)">40005 - Display Swap</div>
+                <div class="card-desc-container">
+                    <div class="body-text">Notes:
+- 4K Monitor upgrade.
+- Cable management completed.</div>
+                    <div class="btn-group">
+                        <button class="copy-btn" onclick="copyNote(11, this)">Copy Note</button>
+                        <button class="edit-btn" onclick="editOrder(11)">Edit</button>
+                        <button class="del-btn" onclick="deleteOrder(11)">Delete</button>
+                    </div>
+                </div>
+            </div><div class="card">
+                <div class="card-title" onclick="toggleCard(this)">40006 - SID Decommission</div>
+                <div class="card-desc-container">
+                    <div class="body-text">Notes:
+- Device SN 112233 removed.
+- Returned to inventory.</div>
+                    <div class="btn-group">
+                        <button class="copy-btn" onclick="copyNote(12, this)">Copy Note</button>
+                        <button class="edit-btn" onclick="editOrder(12)">Edit</button>
+                        <button class="del-btn" onclick="deleteOrder(12)">Delete</button>
+                    </div>
+                </div>
+            </div><div class="card">
+                <div class="card-title" onclick="toggleCard(this)">40007 - Mobile BBA Sync</div>
+                <div class="card-desc-container">
+                    <div class="body-text">Notes:
+- iOS app enrolled.
+- Fingerprint ID active.</div>
+                    <div class="btn-group">
+                        <button class="copy-btn" onclick="copyNote(13, this)">Copy Note</button>
+                        <button class="edit-btn" onclick="editOrder(13)">Edit</button>
+                        <button class="del-btn" onclick="deleteOrder(13)">Delete</button>
+                    </div>
+                </div>
+            </div><div class="card">
+                <div class="card-title" onclick="toggleCard(this)">40008 - Compliance Check</div>
+                <div class="card-desc-container">
+                    <div class="body-text">Notes:
+- Audit log exported.
+- All flags cleared.</div>
+                    <div class="btn-group">
+                        <button class="copy-btn" onclick="copyNote(14, this)">Copy Note</button>
+                        <button class="edit-btn" onclick="editOrder(14)">Edit</button>
+                        <button class="del-btn" onclick="deleteOrder(14)">Delete</button>
+                    </div>
+                </div>
+            </div></div>
+</div>
+
+<script>
+    // Data list with 8 additional blocks added
+    let rawData = [
+        { title: "35808 - New SID Installation", desc: "Actions:\n- Installed APOD SN 5343844\n- Enrolments Complete", status: "Active" },
+        { title: "33387 - Add-On", desc: "Order fully executed at targeted VWAP.", status: "Active" },
+        { title: "40001 - Terminal Upgrade", desc: "Notes:\n- Pending hardware delivery.\n- User scheduled for Friday.", status: "Active" },
+        { title: "40002 - BBA Access", desc: "Notes:\n- Permissions granted for user group A.\n- Awaiting login confirmation.", status: "Active" },
+        { title: "40003 - API Integration", desc: "Notes:\n- Tested connection to local server.\n- Response time < 50ms.", status: "Active" },
+        { title: "40004 - Multi-Broker Setup", desc: "Notes:\n- Added 3 new brokers to terminal.\n- Verified routing protocols.", status: "Active" },
+        { title: "40005 - Display Swap", desc: "Notes:\n- 4K Monitor upgrade.\n- Cable management completed.", status: "Active" },
+        { title: "40006 - SID Decommission", desc: "Notes:\n- Device SN 112233 removed.\n- Returned to inventory.", status: "Active" },
+        { title: "40007 - Mobile BBA Sync", desc: "Notes:\n- iOS app enrolled.\n- Fingerprint ID active.", status: "Active" },
+        { title: "40008 - Compliance Check", desc: "Notes:\n- Audit log exported.\n- All flags cleared.", status: "Active" }
+    ];
+
+    // Load from LocalStorage if it exists, otherwise use rawData above
+    let blockData = JSON.parse(localStorage.getItem('bloomberg_data')) || rawData;
+
+    function renderBlocks() {
+        const container = document.getElementById('container');
+        container.innerHTML = '';
+        
+        // Filter out hidden statuses before rendering
+        const visibleData = blockData.filter(item => {
+            const status = item.status.toLowerCase();
+            return !['executed', 'partial', 'complete', 'resolved'].includes(status);
+        });
+
+        visibleData.forEach((item, index) => {
+            const div = document.createElement('div');
+            div.className = 'card';
+            div.innerHTML = `
+                <div class="card-title" onclick="toggleCard(this)">${item.title}</div>
+                <div class="card-desc-container">
+                    <div class="body-text">${item.desc}</div>
+                    <div class="btn-group">
+                        <button class="copy-btn" onclick="copyNote(${index}, this)">Copy Note</button>
+                        <button class="edit-btn" onclick="editOrder(${index})">Edit</button>
+                        <button class="del-btn" onclick="deleteOrder(${index})">Delete</button>
+                    </div>
+                </div>
+            `;
+            container.appendChild(div);
+        });
+        localStorage.setItem('bloomberg_data', JSON.stringify(blockData));
+    }
+
+    function toggleCard(el) {
+        const card = el.parentElement;
+        const wasActive = card.classList.contains('active');
+        document.querySelectorAll('.card').forEach(c => c.classList.remove('active'));
+        if (!wasActive) card.classList.add('active');
+    }
+
+    function toggleForm() {
+        document.getElementById('addForm').classList.toggle('visible');
+    }
+
+    function saveNewOrder() {
+        const title = document.getElementById('newTitle').value;
+        const desc = document.getElementById('newDesc').value;
+        if(title && desc) {
+            blockData.unshift({ title, desc, status: "Active" });
+            renderBlocks();
+            document.getElementById('newTitle').value = '';
+            document.getElementById('newDesc').value = '';
+            toggleForm();
+        }
+    }
+
+    function deleteOrder(index) {
+        if(confirm("Delete this order permanentely?")) {
+            blockData.splice(index, 1);
+            renderBlocks();
+        }
+    }
+
+    function editOrder(index) {
+        const item = blockData[index];
+        const newTitle = prompt("Edit Title:", item.title);
+        const newDesc = prompt("Edit Description:", item.desc);
+        if (newTitle !== null && newDesc !== null) {
+            blockData[index] = { ...item, title: newTitle, desc: newDesc };
+            renderBlocks();
+        }
+    }
+
+    function copyNote(index, btn) {
+        navigator.clipboard.writeText(blockData[index].desc);
+        btn.innerText = '✓ Copied';
+        btn.style.background = 'var(--success)';
+        setTimeout(() => { btn.innerText = 'Copy Note'; btn.style.background = 'var(--primary)'; }, 1000);
+    }
+
+    function filterBlocks() {
+        const q = document.getElementById('searchBar').value.toLowerCase();
+        document.querySelectorAll('.card').forEach(card => {
+            const title = card.querySelector('.card-title').innerText.toLowerCase();
+            card.classList.toggle('hidden', !title.includes(q));
+        });
+    }
+
+    function toggleTheme() {
+        const target = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', target);
+        document.getElementById('themeToggle').innerText = target === 'dark' ? '☀️' : '🌙';
+    }
+
+    renderBlocks();
+</script>
+
+
+</body><iframe id="savepage-download-iframe" src="./Bloomberg Order Manager - Expanded_files/download-iframe-GC.html" data-savepage-key="0-0" style="display: none !important;"></iframe></html>
